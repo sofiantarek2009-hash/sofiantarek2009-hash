@@ -58,13 +58,13 @@ All 10 technical architecture specs, runnable Z3 verification scripts, and cross
 
 ---
 
-## Selected Technical Systems (Public Showcases · Source Code Private)
+## Selected Technical Systems (Public Showcases & Runnable Proof Gists · Source Code Private)
 
-> To protect proprietary IP and trading parameters, implementation repositories stay **private**. Each public showcase repository below documents architecture and verified outcomes (with **public GitHub Gists** available).
+> To protect proprietary client IP, trading parameters, and hardware firmware, source repositories remain **private**. Each domain below links directly to its **public showcase repo** AND a **zero-dependency public GitHub Gist (`--test`)** any reviewer can run in seconds.
 
-| Domain | Showcase Repository | Key Outcomes & Stack | Source Repo Status |
+| Domain | Showcase & Runnable Proof | Verified Proof Readout & Stack | Visibility |
 | :--- | :--- | :--- | :--- |
-| **AI & Compliance** | [`ai-legal-compliance-nlp`](https://github.com/sofiantarek2009-hash/ai-legal-compliance-nlp) | Automated clause classification & risk flagging cutting manual review by **~50% at human-level accuracy**; custom biotech (genetic risk pattern) & financial forecasting AI models | Source Private · Public Gists |
-| **FinTech / Equities** | [`alpha-genesis-overview`](https://github.com/sofiantarek2009-hash/alpha-genesis-overview) | Algorithmic trading framework for **Egyptian equities (EGX)** — **~1.4 historical backtest Sharpe** with controlled drawdowns | Code Private (`alpha-genesis-trading-framework`, `MENA-Scraper`, `Aegis-Volatility-Arbitrage`) |
-| **FinTech / Forecasting** | [`polymarket-prediction-models`](https://github.com/sofiantarek2009-hash/polymarket-prediction-models) | Statistical prediction market models achieving **~78% accuracy** on historical backtests vs. naive baselines | Source Private · Public Gists |
-| **Hardware / Robotics** | [`autonomous-fixed-wing-uav`](https://github.com/sofiantarek2009-hash/autonomous-fixed-wing-uav) | Autonomous fixed-wing plane using **NVIDIA Jetson Nano** & custom flight controller; pre-planned waypoint missions, sensor course correction, **~15–20 min flights** | Firmware Private · Public Gists |
+| **AI & Compliance** | [Showcase Repo](https://github.com/sofiantarek2009-hash/ai-legal-compliance-nlp) · [**Proof Gist**](https://gist.github.com/sofiantarek2009-hash/66bcce759395d549fa402d0ee4411cd8) | **`87.50%` Acc / `0.8615` Macro-F1** 5-fold CV (TF-IDF + Softmax SGD) · `3/3` statutory risk spans · HWE SNP QC & Holt-Winters forecast (`RMSE 1.21` vs `23.55`); client deployments cut manual review by **~50%** | Code Private · Gist Public |
+| **FinTech / Equities** | [Showcase Repo](https://github.com/sofiantarek2009-hash/alpha-genesis-overview) · [**Proof Gist**](https://gist.github.com/sofiantarek2009-hash/a342d001d6ee81478a3e33519afaed29) | **EGX `COMI.CA` (461 real bars, 25 bps/side):** `+36.16%` full sample · **`1.344` OOS Sharpe (`-8.89%` Max DD vs `-18.04%` B&H)** · 4/4 causality & conservation tests pass (private multi-asset suites ~1.4 Sharpe) | Code Private · Gist Public |
+| **FinTech / Forecasting** | [Showcase Repo](https://github.com/sofiantarek2009-hash/polymarket-prediction-models) · [**Proof Gist**](https://gist.github.com/sofiantarek2009-hash/9b62a1b39b175a7574452c393e16f71f) | **Walk-forward L2 Logistic IRLS + OOF Platt calibration** (`6` iters, `2.71e-12` grad): **`+9.33%` Brier Skill Score** vs. raw CLOB market baseline on 240 unseen OOS contracts (private feeds ~78% historical accuracy) | Code Private · Gist Public |
+| **Hardware / Robotics** | [Showcase Repo](https://github.com/sofiantarek2009-hash/autonomous-fixed-wing-uav) · [**Proof Gist**](https://gist.github.com/sofiantarek2009-hash/5a2fe80e4b6eb7809202c54b7a337255) | **18-min closed-loop SIL (`20 Hz` L1 + `100 Hz` EKF):** `5/5` waypoints, **`1.01 m` XTrack RMS**, **`0.449 deg` roll RMS**, **`0.00012 rad/s` gyro bias err**, **`93.2 m` RTL orbit** · Jetson Nano + custom FC (**~15–20 min flights**) | Firmware Private · Gist Public |
