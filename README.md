@@ -38,6 +38,7 @@ Instead of trusting probabilistic LLM prompt guardrails, Apodictic interposes at
 | **Published Packages** | [`apodictic-sdk@3.9.0`](https://www.npmjs.com/package/apodictic-sdk) · [`apodictic-mcp-verifier@3.9.0`](https://www.npmjs.com/package/apodictic-mcp-verifier) |
 | **Live Production Endpoints** | [Interactive Sandbox](https://www.apodictic.dev/sandbox) · [Reproducible Proofs](https://www.apodictic.dev/proofs) · [`/api/health`](https://www.apodictic.dev/api/health) · [`/api/apodictic/proof-transcript`](https://www.apodictic.dev/api/apodictic/proof-transcript) |
 | **Technical Briefs (v3.9.0)** | [Technical Working Paper (PDF)](https://www.apodictic.dev/apodictic-working-paper-2026.pdf) · [System Model Card (PDF)](https://www.apodictic.dev/apodictic-model-card-v3.pdf) · [Security Brief (PDF)](https://www.apodictic.dev/apodictic-security-architecture-brief.pdf) |
+| **AI Agent Discovery** | [`/llms.txt`](https://www.apodictic.dev/llms.txt) · [`/llms-full.txt`](https://www.apodictic.dev/llms-full.txt) · [`/.well-known/agent.json`](https://www.apodictic.dev/.well-known/agent.json) · [`/.well-known/mcp.json`](https://www.apodictic.dev/.well-known/mcp.json) · [`/sitemap.xml`](https://www.apodictic.dev/sitemap.xml) |
 
 ---
 
