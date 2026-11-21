@@ -58,16 +58,13 @@ All 10 technical architecture specs, runnable Z3 verification scripts, and cross
 
 ---
 
-## Engineering Portfolio & Ventures (Public Showcases · Source Code Private)
+## Selected Technical Systems (Public Showcases · Source Code Private)
 
-> To protect client IP and proprietary strategies, implementation repositories stay **private**. Each public showcase repository below documents architecture and verified outcomes (with **public GitHub Gists** available and live production URLs linked where deployed).
+> To protect proprietary IP and trading parameters, implementation repositories stay **private**. Each public showcase repository below documents architecture and verified outcomes (with **public GitHub Gists** available).
 
-| Domain / Venture | Showcase Repository | Key Outcomes & Stack | Source Repo Status |
+| Domain | Showcase Repository | Key Outcomes & Stack | Source Repo Status |
 | :--- | :--- | :--- | :--- |
 | **AI & Compliance** | [`ai-legal-compliance-nlp`](https://github.com/sofiantarek2009-hash/ai-legal-compliance-nlp) | Automated clause classification & risk flagging cutting manual review by **~50% at human-level accuracy**; custom biotech (genetic risk pattern) & financial forecasting AI models | Source Private · Public Gists |
 | **FinTech / Equities** | [`alpha-genesis-overview`](https://github.com/sofiantarek2009-hash/alpha-genesis-overview) | Algorithmic trading framework for **Egyptian equities (EGX)** — **~1.4 historical backtest Sharpe** with controlled drawdowns | Code Private (`alpha-genesis-trading-framework`, `MENA-Scraper`, `Aegis-Volatility-Arbitrage`) |
 | **FinTech / Forecasting** | [`polymarket-prediction-models`](https://github.com/sofiantarek2009-hash/polymarket-prediction-models) | Statistical prediction market models achieving **~78% accuracy** on historical backtests vs. naive baselines | Source Private · Public Gists |
-| **Full-Stack Software** | [`fullstack-production-software`](https://github.com/sofiantarek2009-hash/fullstack-production-software) | **10+ production websites & web apps** shipped solo end-to-end — live sites: [PricePulse](https://price-pulse-blush.vercel.app) · [nismartsystem](https://nismartsystem.vercel.app) · [Repo](https://repo-nu-liart.vercel.app) | Client Code Private · Live Demos HTTP 200 |
 | **Hardware / Robotics** | [`autonomous-fixed-wing-uav`](https://github.com/sofiantarek2009-hash/autonomous-fixed-wing-uav) | Autonomous fixed-wing plane using **NVIDIA Jetson Nano** & custom flight controller; pre-planned waypoint missions, sensor course correction, **~15–20 min flights** | Firmware Private · Public Gists |
-| **B2B Consultancy** | [`mousa-consultancy`](https://github.com/sofiantarek2009-hash/mousa-consultancy) | Solo technical consultancy (**Feb 2023 – Sep 2025**, ages 13–16): **26 paying clients**, **124,000 EGP (~$2,500 USD)** revenue building web apps, trading algos & AI agents | Client Repos Private · Public Gists |
-| **Growth & Branding** | [`peak-media`](https://github.com/sofiantarek2009-hash/peak-media) | CEO (**Aug – Dec 2022**): won UAE tourism account managing a **25,000 AED (~$7k USD)** budget, owning client web builds & full-funnel social acquisition | Campaign Assets Private · Public Gists |
