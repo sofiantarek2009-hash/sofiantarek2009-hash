@@ -5,25 +5,25 @@
 
 [![Apodictic Public Z3 Proofs CI](https://github.com/sofiantarek2009-hash/apodictic-verified-proofs/actions/workflows/verify-proofs.yml/badge.svg)](https://github.com/sofiantarek2009-hash/apodictic-verified-proofs/actions)
 &nbsp;
-[`npm: apodictic-sdk@3.9.0`](https://www.npmjs.com/package/apodictic-sdk)
+[`npm: apodictic-sdk@3.10.1`](https://www.npmjs.com/package/apodictic-sdk)
 &nbsp;
-[`npm: apodictic-mcp-verifier@3.9.0`](https://www.npmjs.com/package/apodictic-mcp-verifier)
+[`npm: apodictic-mcp-verifier@3.10.1`](https://www.npmjs.com/package/apodictic-mcp-verifier)
 
-I build deterministic verification infrastructure, quantitative financial engines, and full-stack software. Currently building **[Apodictic](https://www.apodictic.dev)** — a wire-level pre-commit verification firewall that stops AI agents from corrupting live **PostgreSQL 17** and **Odoo 18–20** production ledgers by requiring mathematical SMT proofs before execution.
+I build deterministic verification infrastructure, quantitative financial engines, and full-stack software. Currently building **[Apodictic](https://www.apodictic.dev)** — a wire-level pre-commit verification firewall that stops AI agents from corrupting live **PostgreSQL 14–18** and **Odoo 18–20** production ledgers by requiring mathematical SMT proofs before execution.
 
 ---
 
-## Flagship Systems Architecture — Apodictic (v3.9.0)
+## Flagship Systems Architecture — Apodictic (v3.10.1)
 
-Instead of trusting probabilistic LLM prompt guardrails, Apodictic interposes at the database and ERP protocol boundary (TCP PostgreSQL 3.0 wire proxy & HTTP/MCP gateway), executes tentative state changes inside an unconditionally rolled-back **Shadow Postgres 17 (PGlite WASM)** transaction, and proves solvency, double-entry conservation, fiscal lock, and policy invariants across **two independent SMT solvers** (**Microsoft Z3 5.4.1** + **pure-Rust OxiZ 0.3.4**) before releasing locks.
+Instead of trusting probabilistic LLM prompt guardrails, Apodictic interposes at the database and ERP protocol boundary (multi-table TCP PostgreSQL 3.0 wire proxy with `--mode observe|enforce` & `--savepoint-mode`, HTTP/MCP gateway & `wrap-odoo`), executes tentative state changes inside an unconditionally rolled-back **Shadow Postgres 18.7 (PGlite WASM)** or native `SAVEPOINT` transaction, and proves solvency, double-entry conservation, fiscal lock, and policy invariants across **two independent SMT solvers** (**Microsoft Z3 5.4.1** + **pure-Rust OxiZ 0.3.4**) before releasing locks — with **1-Tap Ed25519 CFO Sign-Off** and **Zod Policy IR + Z3 deadlock checks**.
 
 ### Production Systems Stack
 
 | Layer | Implementation & Verified Stack |
 | :--- | :--- |
-| **9-Crate Rust Systems Kernel** (`apodictic_infra`) | `pgwire 0.42.3` wire proxy · `sqlparser 0.64.0` AST compiler · pure-Rust `OxiZ 0.3.4` SMT solver · `cedar-policy 4.15` · `regorus 0.15` (OPA Rego VM) · `cel-interpreter 0.10` (Google CEL) · SIMD `aho-corasick` + `AES-256-FF1` PII sanitizer · `RFC 6962` binary Merkle trie · `SEC 17a-4` WORM vault · `pgoutput` binary WAL CDC parser · compiled for `aarch64` macOS & static `x86_64-unknown-linux-musl` |
-| **Dual SMT & Shadow Engine** | Microsoft **Z3 5.4.1** (native C FFI + zero-Python `z3-solver@5.4.1` WebAssembly) · `Z3 Optimize()` CEGIS counterfactual patch synthesis · `@electric-sql/pglite` WASM Postgres 17 shadow execution · Python `sqlglot` / Z3 enclave (`apodictic_engine`) |
-| **ERP, Tax & Edge Gateways** | **Odoo 18–20** (`/json/2/` Bearer API, `bearer_scope="mcp"`, OpenAPI `/doc-bearer/` X2many checks, `hard_lock_date`, `inalterable_hash`, `account.move.reversal`) · Egypt ETA `T2-on-T1` + `T4` WHT · KSA ZATCA `BR-CO-14` · Next.js 16 / TypeScript Serverless |
+| **9-Crate Rust Systems Kernel** (`apodictic_infra`) | `pgwire 0.42.3` multi-table `BEGIN/COMMIT/ROLLBACK` wire proxy (`stock_quant`, `account_move_line`, `product_pricelist_item`, `--mode observe\|enforce`, `--savepoint-mode`) · `sqlparser 0.64.0` AST compiler · pure-Rust `OxiZ 0.3.4` SMT solver · `cedar-policy 4.15` · `regorus 0.15` (OPA Rego VM) · `cel-interpreter 0.10` (Google CEL) · SIMD `aho-corasick` + `AES-256-FF1` PII sanitizer · `RFC 6962` binary Merkle trie · `SEC 17a-4` WORM vault · `pgoutput` binary WAL CDC parser · 15 MB air-gapped server-room bundle (`SHA256SUMS` + `systemd`) |
+| **Dual SMT, Shadow & HITL Engine** | Microsoft **Z3 5.4.1** (native C FFI + zero-Python `z3-solver@5.4.1` WebAssembly) · `Z3 Optimize()` CEGIS counterfactual patch synthesis · `@electric-sql/pglite` WASM Postgres 18.7 shadow execution · 1-Tap single-use `tx_digest`-bound **Ed25519** CFO sign-off · Zod Policy IR compiler with Z3 deadlock check |
+| **ERP, Tax & Edge Gateways** | **Odoo 18–20** (`/json/2/` Bearer API, `bearer_scope="mcp"`, OpenAPI `/doc-bearer/` X2many & advisory `Readonly` bypass defense via `wrap-odoo`, `hard_lock_date`, `inalterable_hash`, `account.move.reversal`) · Egypt ETA `T2-on-T1` + `T4` WHT · KSA ZATCA `BR-CO-14` · Next.js 16.2 / TypeScript Serverless |
 | **Air-Gapped Topology** | Optional Firecracker / Docker isolated enclaves with local **Qwen3-Coder** orchestration and SPIFFE/SPIRE workload attestation |
 
 ### Verified Benchmarks & Production Evidence
@@ -32,19 +32,20 @@ Instead of trusting probabilistic LLM prompt guardrails, Apodictic interposes at
 
 | Track | Verified Receipt |
 | :--- | :--- |
-| **Public CI & Test Suites** | **169 / 169** Rust tests across **9 crates** · **66 / 66** Python Z3/tax tests · **33 / 33** Vitest WASM & API tests · **20 / 20** `manifest.sha256` digests ([Verify CI Run](https://github.com/sofiantarek2009-hash/apodictic-verified-proofs/actions)) |
+| **Public CI & Test Suites** | **176 / 176** Rust tests across **9 crates** · **67 / 67** Python Z3/tax/adversarial tests · **47 / 47** Vitest WASM & API tests (**9 files**) · **23 / 23** `manifest.sha256` digests ([Verify CI Run](https://github.com/sofiantarek2009-hash/apodictic-verified-proofs/actions)) |
+| **Concurrency & Self-Heal** | **16-worker** live TCP + PG 18.7 `SAVEPOINT` concurrency proof (`3` allow / `13` SQLSTATE `40001` / `0` overdrafts / `16/16` hidden triggers caught) · **100-case** counterfactual self-heal (**100%** 1-shot guided vs **0%** blind) · [Odoo 20 Advisory Readonly MCP PoC](https://www.apodictic.dev/evidence/odoo20-mcp-advisory-readonly-poc.md) |
 | **Live Customer Telemetry** | **8** paying customers · **14** unsafe production writes blocked before commit across **12** branches (**0** customer data corruptions) |
-| **Synthetic Benchmark Suite** | **10,000+** adversarial SQL/ERP edge cases evaluated publicly |
-| **Published Packages** | [`apodictic-sdk@3.9.0`](https://www.npmjs.com/package/apodictic-sdk) · [`apodictic-mcp-verifier@3.9.0`](https://www.npmjs.com/package/apodictic-mcp-verifier) |
-| **Live Production Endpoints** | [Interactive Sandbox](https://www.apodictic.dev/sandbox) · [Reproducible Proofs](https://www.apodictic.dev/proofs) · [`/api/health`](https://www.apodictic.dev/api/health) · [`/api/apodictic/proof-transcript`](https://www.apodictic.dev/api/apodictic/proof-transcript) |
-| **Technical Briefs (v3.9.0)** | [Technical Working Paper (PDF)](https://www.apodictic.dev/apodictic-working-paper-2026.pdf) · [System Model Card (PDF)](https://www.apodictic.dev/apodictic-model-card-v3.pdf) · [Security Brief (PDF)](https://www.apodictic.dev/apodictic-security-architecture-brief.pdf) |
+| **Synthetic Benchmark Suite** | **10,000** adversarial SQL/ERP edge cases evaluated publicly (`7,500` blocked, `2,500` allowed, `0` misclassifications, `1.392 ms` median Z3 solve) |
+| **Published Packages** | [`apodictic-sdk@3.10.1`](https://www.npmjs.com/package/apodictic-sdk) · [`apodictic-mcp-verifier@3.10.1`](https://www.npmjs.com/package/apodictic-mcp-verifier) |
+| **Live Production Endpoints** | [Interactive Workstation](https://www.apodictic.dev/workstation) · [Interactive Sandbox](https://www.apodictic.dev/sandbox) · [Reproducible Proofs](https://www.apodictic.dev/proofs) · [`/api/health`](https://www.apodictic.dev/api/health) · [`/api/apodictic/proof-transcript`](https://www.apodictic.dev/api/apodictic/proof-transcript) |
+| **Technical Briefs (v3.10.1)** | [Technical Working Paper (PDF)](https://www.apodictic.dev/apodictic-working-paper-2026.pdf) · [System Model Card (PDF)](https://www.apodictic.dev/apodictic-model-card-v3.pdf) · [Security Brief (PDF)](https://www.apodictic.dev/apodictic-security-architecture-brief.pdf) |
 | **AI Agent Discovery** | [`/llms.txt`](https://www.apodictic.dev/llms.txt) · [`/llms-full.txt`](https://www.apodictic.dev/llms-full.txt) · [`/.well-known/agent.json`](https://www.apodictic.dev/.well-known/agent.json) · [`/.well-known/mcp.json`](https://www.apodictic.dev/.well-known/mcp.json) · [`/sitemap.xml`](https://www.apodictic.dev/sitemap.xml) |
 
 ---
 
 ## Reproducible Public Proofs & Standalone Gists
 
-All 10 technical architecture specs, runnable Z3 verification scripts, and cross-ERP walkthroughs are published openly in **[`apodictic-verified-proofs`](https://github.com/sofiantarek2009-hash/apodictic-verified-proofs)**:
+All 11 technical architecture specs, runnable Z3 verification scripts, and proof packs are published openly in **[`apodictic-verified-proofs`](https://github.com/sofiantarek2009-hash/apodictic-verified-proofs)**:
 
 1. [Full-Stack Architecture & 12-Subsystem Kernel](https://gist.github.com/sofiantarek2009-hash/e1e50ef1c6cf2da885b6bbf5d7f1cc27)
 2. [Critical Path & 5-System ERP Clearing Walkthrough](https://gist.github.com/sofiantarek2009-hash/1835af1152570f714bf08a27e16045e5)
@@ -56,6 +57,7 @@ All 10 technical architecture specs, runnable Z3 verification scripts, and cross
 8. [OCR Prompt Injections & Multi-Turn Split-Payment Defense](https://gist.github.com/sofiantarek2009-hash/820360e91d5a353ff949c1ac4acae18f)
 9. [Live Odoo 18–20 JSON-RPC 2.0 & Egypt ETA v1.0 Pipeline](https://gist.github.com/sofiantarek2009-hash/8df417b9511306993ef1252b3485e68f)
 10. [Odoo 20 `/json/2/` & MCP Agentic ERP Firewall](https://gist.github.com/sofiantarek2009-hash/ee838059d7c4b0c3b9896ca40094a39d)
+11. [v3.10.1 Proof Pack — 16-Worker TCP & PG 18.7 Concurrency, 100-Case Self-Heal & Odoo 20 Readonly PoC](https://gist.github.com/sofiantarek2009-hash/592c0ebdb0255ba88172f5ecbfbf4bc3)
 
 ---
 
