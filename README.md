@@ -61,6 +61,18 @@ All 11 technical architecture specs, runnable Z3 verification scripts, and proof
 
 ---
 
+## Open-Source Full-Stack Release — Open1600
+
+Free, open-source Digital SAT prep app. **Live:** https://open1600.vercel.app · **Source:** https://github.com/sofiantarek2009-hash/open1600
+
+| Area | Details |
+| --- | --- |
+| Stack | React + TypeScript + Vite, Python FastAPI + SQLite, Vercel, Chrome Manifest V3 extension |
+| Study engine | 8-domain bar mastery, adaptive Module 1/2 drills, SM-2 spaced repetition, Desmos methods |
+| AI | Bring-your-own-key coach, plus skill ZIPs for Gemini, ChatGPT and Claude |
+| Content | 500 original built-in questions; import your own official PDFs locally |
+| Privacy | Progress and keys stay in the browser; MIT licensed |
+
 ## Selected Technical Systems (Public Showcases & Runnable Proof Gists · Source Code Private)
 
 > To protect proprietary client IP, trading parameters, and hardware firmware, source repositories remain **private**. Each domain below links directly to its **public showcase repo** AND a **zero-dependency public GitHub Gist (`--test`)** any reviewer can run in seconds.
